@@ -300,6 +300,19 @@ Ponytail — the name is the interface.
 | --- | --- | --- |
 | `core-build-state-and-data` | `core/3-build/state-and-data/references/state-data-fetching-offline-input-reference.md` | State taxonomy, fetching, caching, offline sync, conflict handling, and forms belong in Build. |
 
+## Wikipedia contributors — Reliability-centered maintenance
+
+- Article: [Reliability-centered maintenance](https://en.wikipedia.org/w/index.php?title=Reliability-centered_maintenance&oldid=1318353310)
+- Assessed revision: [1318353310](https://en.wikipedia.org/w/index.php?title=Reliability-centered_maintenance&oldid=1318353310), retrieved 19 April 2026.
+- Local source snapshot: [`core/1-setup/checklist-design/references/wikipedia-reliability-centered-maintenance.wikitext`](core/1-setup/checklist-design/references/wikipedia-reliability-centered-maintenance.wikitext)
+- License: [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). The adjacent skill is an adaptation; redistributed adaptations must retain the required attribution and ShareAlike terms.
+
+The article is a secondary orientation source. Its seven-question function → failure → cause → consequence → response sequence informed the skill's checklist design method. The skill does not claim formal RCM, FMECA, SAE JA1011 compliance, or safety certification.
+
+| Godfile skill | Local imported source | Placement rationale |
+| --- | --- | --- |
+| `core-setup-checklist-design` | `core/1-setup/checklist-design/references/wikipedia-reliability-centered-maintenance.wikitext` | Failure-aware, evidence-backed checklists are prepared before execution, so the method belongs in Setup alongside planning and work breakdown. |
+
 ## You — original godfile direction
 
 Every skill not listed in an external-skill table above is tagged as **from you**: it is your

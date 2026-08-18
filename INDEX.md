@@ -74,6 +74,7 @@ One line per skill. Regenerate after changes.
 - [`core-setup-ci-skeleton`](core/1-setup/ci-skeleton/SKILL.md)
 - [`core-setup-design-system-bootstrap`](core/1-setup/design-system-bootstrap/SKILL.md)
 - [`core-setup-env-and-secrets`](core/1-setup/env-and-secrets/SKILL.md)
+- [`core-setup-checklist-design`](core/1-setup/checklist-design/SKILL.md)
 - [`core-setup-planning-and-work-breakdown`](core/1-setup/planning-and-work-breakdown/SKILL.md)
 - [`core-setup-repo-and-tooling-bootstrap`](core/1-setup/repo-and-tooling-bootstrap/SKILL.md)
 - [`core-setup-scoping-and-requirements`](core/1-setup/scoping-and-requirements/SKILL.md)
