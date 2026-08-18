@@ -3,7 +3,8 @@
 # Usage:
 #   ./install.sh                       # install for Claude Code (backwards compatible)
 #   ./install.sh --codex               # install for Codex
-#   ./install.sh --all                 # install for Claude Code and Codex
+#   ./install.sh --prime               # install for Prime Agent
+#   ./install.sh --all                 # install for Claude Code, Codex and Prime Agent
 #   ./install.sh --uninstall [target]  # remove godfile-managed links
 set -euo pipefail
 
@@ -15,20 +16,23 @@ for arg in "$@"; do
   case "$arg" in
     --codex) targets=("${HOME}/.codex/skills") ;;
     --claude) targets=("${HOME}/.claude/skills") ;;
-    --all) targets=("${HOME}/.claude/skills" "${HOME}/.codex/skills") ;;
+    --prime) targets=("${HOME}/.prime/agent/skills") ;;
+    --all) targets=("${HOME}/.claude/skills" "${HOME}/.codex/skills" "${HOME}/.prime/agent/skills") ;;
     --uninstall) uninstall=true ;;
     *) echo "Unknown option: $arg" >&2; exit 2 ;;
   esac
 done
 
 # Install or replace the global agent instructions file next to the skill dir.
-# Claude Code reads ~/.claude/CLAUDE.md; Codex reads ~/.codex/AGENTS.md.
+# Claude Code reads ~/.claude/CLAUDE.md; Codex reads ~/.codex/AGENTS.md;
+# Prime Agent reads ~/.prime/agent/AGENTS.md.
 sync_instructions() {
   local target="$1"
   local dest
   case "$target" in
     */.claude/*) dest="${HOME}/.claude/CLAUDE.md" ;;
     */.codex/*)  dest="${HOME}/.codex/AGENTS.md" ;;
+    */.prime/*)  dest="${HOME}/.prime/agent/AGENTS.md" ;;
     *) return ;;
   esac
   if [ "$uninstall" = true ]; then
@@ -39,6 +43,27 @@ sync_instructions() {
     cp "$GODFILE_DIR/CLAUDE.md" "$dest"
     echo "godfile: installed $dest"
   fi
+}
+
+# Prime Agent recurses into subdirectories when discovering skills, so vendored
+# upstream SKILL.md files under references/ would register as top-level skills.
+# It honours .gitignore/.ignore/.fdignore, so drop an .ignore at the skills root.
+# Claude Code and Codex only read <skill>/SKILL.md, so they need no guard.
+sync_scan_guard() {
+  local target="$1"
+  local guard="$target/.ignore"
+  case "$target" in
+    */.prime/*) ;;
+    *) return ;;
+  esac
+  if [ "$uninstall" = true ]; then
+    rm -f "$guard"
+    return
+  fi
+  cat > "$guard" <<'EOF'
+# Managed by godfile install.sh — keep vendored upstream skills out of discovery.
+references/
+EOF
 }
 
 sync_target() {
@@ -55,6 +80,7 @@ sync_target() {
   done
 
   if [ "$uninstall" = true ]; then
+    sync_scan_guard "$target"
     echo "godfile skills uninstalled from $target"
     return
   fi
@@ -78,6 +104,7 @@ sync_target() {
     count=$((count + 1))
   done
 
+  sync_scan_guard "$target"
   echo "godfile: linked $count skills into $target"
 }
 

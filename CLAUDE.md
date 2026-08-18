@@ -8,10 +8,12 @@ We built the godfile skills repo ([blackprince001/skills](https://github.com/bla
 
 - Before starting any task, confirm the `godfile-navigator` skill is available.
 - If it is not visible, stop and install the skills before continuing anything:
-  ```
+
+  ```sh
   git clone https://github.com/blackprince001/skills.git ~/skills
   cd ~/skills && ./install.sh
   ```
+  
   If the repo is already cloned on this machine, run `./install.sh` from there instead. It symlinks every godfile skill into `~/.claude/skills` and installs this file.
 - Route every substantive request through `godfile-navigator` first. It picks the smallest set of skills that apply. Follow what it selects.
 
