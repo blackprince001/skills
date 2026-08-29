@@ -37,7 +37,9 @@ Define the interface before implementing — typed input and output schemas, wit
 noted on the contract (idempotency, pagination, which errors). Separate **input types**
 (what callers provide) from **output types** (adding server-generated fields). Internal
 APIs are still APIs: contracts prevent coupling and enable parallel work. The types ARE
-the documentation — commit them alongside the implementation.
+the documentation — commit them alongside the implementation. Make invalid or unsafe calls
+hard to express, and choose conservative defaults for flags and options so an omitted value
+does not silently widen access or change a destructive behavior.
 
 ### One error strategy, everywhere
 

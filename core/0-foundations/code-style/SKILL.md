@@ -56,6 +56,17 @@ Adapted from the local software architecture and design-pattern decision model a
   named state model only when transitions are real and recurring.
 - Keep undo, retry, idempotency, and recovery visible in the names and contracts where they matter.
 
+### Keep control flow and intent visible
+
+- Prefer positive, named predicates over dense negations or boolean expressions whose meaning must
+  be reconstructed at the call site.
+- Reduce nesting with guard clauses and early returns when they make the normal path easier to
+  follow. Extract a branch when its behavior deserves a name.
+- Use a lookup table when the variation is data. Do not turn a clear, one-off branch into an
+  abstraction just to remove a few repeated lines.
+- Keep comments short and focused on the reason, invariant, or external constraint. Remove stale
+  comments and dead code instead of preserving them as historical decoration.
+
 ## Pattern lookup
 
 For local coding problems, ask what varies:

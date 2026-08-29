@@ -29,6 +29,13 @@ warehouse) is the instrument panel. Its output feeds back into
 how you know — before the collapse — that a technical or social scaling limit is
 approaching. You cannot improve, moderate, or scale what you do not measure.
 
+### Feed field failures back into testing
+
+Compare production defects, support reports, performance, and real user behavior with the
+claims made before release. When reality exposes a gap, record the missed scenario, the weak or
+misleading evidence, and the cheapest trustworthy proof to add. Update the scope, test strategy,
+release gate, or monitoring rather than adding a duplicate check with no owner.
+
 ### Human scaling: goodwill doesn't scale, mechanism does
 
 A community of a hundred runs on goodwill; a hundred thousand runs on mechanism. Growth

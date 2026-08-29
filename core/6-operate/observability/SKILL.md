@@ -47,6 +47,10 @@ someone may act; `warn` = degraded but handled; `info` = significant business ev
 request ID at the boundary, attach to every log line, span, and outbound call — without
 it a single request can't be reconstructed from interleaved logs. **Never log secrets,
 tokens, passwords, or unredacted PII** — allowlist fields; never log whole request bodies.
+For a failure that someone must diagnose, include the version, environment, affected operation,
+expected and observed outcome, relevant redacted identifiers, and a link to the captured
+artifact. The record should help distinguish a product failure from a test, dependency, data, or
+environment failure without exposing sensitive input.
 
 ### Metrics
 

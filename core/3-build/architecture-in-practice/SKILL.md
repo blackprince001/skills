@@ -62,9 +62,11 @@ complexity inside? Principles:
 
 ### Design for testability
 
-Accept dependencies, don't create them (inject the gateway, don't `new` it inside). Return
-results, don't produce side effects. Keep the surface small — fewer methods means fewer
-tests, fewer params means simpler setup.
+Accept dependencies, don't create them (inject the gateway, don't `new` it inside). Construct
+long-lived collaborators with the object, but pass request-specific work into each call. Keep
+construction separate from behavior so the lifecycle and the test seam stay visible. Return
+results, don't produce side effects. Keep the surface small — fewer methods means fewer tests,
+fewer params means simpler setup.
 
 ### Deepen shallow clusters by dependency category
 

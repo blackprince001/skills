@@ -40,6 +40,50 @@ deliberately port changes that still fit the godfile's phase and one-home rules.
 | `core-operate-maintenance` | `core/6-operate/maintenance/references/upstream-mattpocock-{diagnosing-bugs,improve-codebase-architecture}.md` | `skills/engineering/{diagnosing-bugs,improve-codebase-architecture}/SKILL.md` | Diagnosis and architecture improvement belong after shipping. |
 | `blogs-build-voice-and-participation` | `blogs/3-build/voice-and-participation/references/upstream-mattpocock-{writing-fragments,writing-beats,writing-shape,edit-article}.md` | `skills/in-progress/{writing-fragments,writing-beats,writing-shape}/SKILL.md`, `skills/personal/edit-article/SKILL.md` | User-led blog drafting belongs in the blog Build phase. |
 
+## Saurabh Kumar — cyclomatic complexity skill
+
+- Repository: <https://github.com/saurabhkumar8112/cyclomatic-complexity-skill>
+- Assessed revision: [`567886f485063c5f5f94503d5712ef75cbcbbd94`](https://github.com/saurabhkumar8112/cyclomatic-complexity-skill/tree/567886f485063c5f5f94503d5712ef75cbcbbd94)
+- Local license copy: [`licenses/saurabhkumar8112-cyclomatic-complexity-skill-Apache-2.0.txt`](licenses/saurabhkumar8112-cyclomatic-complexity-skill-Apache-2.0.txt)
+- License: Apache License 2.0. The source repository declares Apache 2.0; retain this license when redistributing the copied reference.
+
+The source skill is adapted into the existing code-review entrypoint rather than installed as a
+second complexity skill. Its analyzer examples, default bands, refactoring order, behavior
+preservation rules, and before/after report are retained in the local snapshot; the entrypoint
+adds the repository's two-axis review and project-configuration precedence.
+
+| Godfile skill | Local imported source | Upstream path | Placement rationale |
+| --- | --- | --- | --- |
+| `core-verify-code-review` | `core/4-verify/code-review/references/upstream-saurabh-cyclomatic-complexity.md` | `skills/cyclomatic-complexity/SKILL.md` | Complexity measurement and behavior-preserving simplification are review concerns, so the guidance belongs in Verify alongside the existing standards axis. |
+
+## Google Testing Blog — testing practice corpus
+
+- Site: <https://testing.googleblog.com/>
+- Assessed: 2026-08-29
+- Local source notes: [`core/4-verify/testing-strategy/references/upstream-google-testing-blog.md`](core/4-verify/testing-strategy/references/upstream-google-testing-blog.md)
+- Enumeration: the site sitemap contained 404 `<loc>` entries. Every fetched sitemap URL returned HTTP 200; the Blogger feed returned 404 distinct posts across three pages, with an exact URL/title match to the sitemap.
+- License: no separate open-content license was identified for the blog. The local file stores metadata, links, and original paraphrases rather than post text; the source URLs remain the authority.
+
+The archive is a documentary source, not a vendored skill. Product announcements, conference
+notices, job posts, and tool-specific releases were counted during the crawl but left out of the
+generic synthesis. The two testing entrypoints use the recurring, language- and
+framework-independent practices found across the relevant posts. Code-health, architecture,
+review, CI, observability, and lifecycle themes are routed to their existing homes instead of
+being duplicated in the testing skills. The complete primary-bucket counts and routing map live in
+the local source notes.
+
+| Godfile skill | Local imported source | Upstream scope | Placement rationale |
+| --- | --- | --- | --- |
+| `core-verify-testing-strategy` | `core/4-verify/testing-strategy/references/upstream-google-testing-blog.md` | All sitemap/feed entries; thematic map in the local notes | Risk, evidence selection, test-layer trade-offs, coverage, flakiness, and post-release feedback decide what should be tested. |
+| `core-verify-test-authoring` | same local source notes, referenced from the entrypoint | All sitemap/feed entries; thematic map in the local notes | Public seams, independent oracles, focused data, doubles, assertions, determinism, and readable failures govern how tests are written. |
+| `core-foundations-code-style` | same local source notes | Code Health and Tech on the Toilet entries on names, comments, control flow, complexity, and unnecessary abstraction | Readability and abstraction rules belong in the always-on coding baseline. |
+| `core-build-architecture-in-practice` | same local source notes | Entries on domain objects, dependency injection, construction, global state, testability, and module shape | Module depth, seams, and dependency ownership belong in Build. |
+| `core-build-apis-and-contracts` | same local source notes | Entries on public APIs, contracts, interface shape, and safe defaults | Public behavior and misuse resistance belong in contract design. |
+| `core-setup-ci-skeleton` | same local source notes | Entries on presubmit, test health, automation, and test infrastructure | CI owns the enforcement and feedback loop for test signal quality. |
+| `core-operate-observability` | same local source notes | Entries on actionable failures, logging, debuggability, and field signals | Operational context belongs with the telemetry that makes failures diagnosable. |
+| `core-operate-maintenance` | same local source notes | Entries on reproducibility, code deletion, dead code, and repair loops | Reproduction, cleanup, and post-shipping repair belong in Operate. |
+| `core-operate-feedback-and-iteration` | same local source notes | Entries on post-release learning, user behavior, and testing organization | Field evidence should revise scenarios and test strategy. |
+
 ## Addy Osmani — product engineering skills
 
 - Repository: <https://github.com/addyosmani/agent-skills>

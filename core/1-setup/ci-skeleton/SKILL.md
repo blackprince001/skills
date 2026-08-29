@@ -36,6 +36,14 @@ fails → fix the lint, don't disable the rule. Test fails → fix the code, don
 test. Flaky test → fix the flakiness, don't re-run until green. Merge is blocked until CI
 passes (branch protection: required status checks, no force-push to main).
 
+### Keep test health visible
+
+Record whether a failure happened on the first run, preserve its logs and artifacts, and
+classify the source before rerunning: test code, product code, dependency, test data, setup,
+time, ordering, concurrency, or execution environment. A retry can help collect evidence while
+the cause is being fixed, but a green retry is not a green signal. If a test must be quarantined,
+give it an owner, a reason, and an expiry date; never let quarantine become a silent bypass.
+
 ### Mechanics
 
 - Install with `npm ci` (or the ecosystem equivalent) against a committed lockfile.

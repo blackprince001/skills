@@ -52,5 +52,10 @@ hour — including "Friday afternoon" — is a reason not to ship yet.**
 5. Logs are flowing and readable.
 6. Rollback mechanism confirmed ready (dry-run if possible).
 
+After the release window, compare production defects, performance, and real usage with the
+claims the pre-launch checks were meant to support. Feed missed scenarios, weak evidence, and
+misleading green signals back into `core-setup-scoping-and-requirements` and
+`core-verify-testing-strategy`.
+
 "It works in staging" is not evidence — production has different data, traffic, and edge
 cases; the monitors are the evidence.
