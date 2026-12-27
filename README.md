@@ -344,3 +344,9 @@ Agents discover skills from flat directories, so each skill's frontmatter `name`
 truth; the symlinks make every skill available in any codebase on this machine.
 Re-run `./install.sh` after adding, renaming, or removing skills — it re-syncs and cleans up
 stale links.
+
+## Licence
+
+The parts I wrote are copyright (c) 2026 Prince Kwabena Appiah Boadu (blackprince001), under [CC BY-NC-SA 4.0](LICENSE). You may share and adapt them for non-commercial use, if you credit me, link back and share your version under the same licence.
+
+Everything imported keeps its author's licence. [UPSTREAM_SOURCES.md](UPSTREAM_SOURCES.md) says whose is whose, and `licenses/` has the texts. Two skills adapt Wikipedia, so they are under CC BY-SA 4.0: `human-writing` and `core-setup-checklist-design`. The typography references from Bencium came with no licence, so I can't give you permission to use those.
